@@ -18,6 +18,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 TEMPLATES_DIRS = [BASE_DIR / "templates"]
 
 
+
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
@@ -131,3 +132,6 @@ MAILERS = {
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
+LOGIN_URL = "catalogo:login"
+LOGIN_REDIRECT_URL = "catalogo:inicio"
+LOGOUT_REDIRECT_URL = "catalogo:inicio"
