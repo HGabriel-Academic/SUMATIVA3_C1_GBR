@@ -5,6 +5,21 @@ from .forms import ReservaForm
 from django.core.exceptions import ValidationError
 from django.shortcuts import redirect
 from .models import Reserva
+from django.contrib.auth import login
+from .forms import RegistroForm
+
+def registro(request):
+    if request.user.is_authenticated:
+        return redirect("catalogo:inicio")
+    if request.method == "POST":
+        form = RegistroForm(request.POST)
+        if form.is_valid():
+            usuario = form.save()
+            login(request, usuario)
+            return redirect("catalogo:inicio")
+    else:
+        form = RegistroForm()
+    return render(request, "catalogo/registro.html", {"form": form})
 
 def catalogo(request):
     q = request.GET.get("q", "").strip()
