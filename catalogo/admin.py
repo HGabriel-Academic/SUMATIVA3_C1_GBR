@@ -23,15 +23,13 @@ class ComicAdmin(admin.ModelAdmin):
        
 @admin.register(Reserva)
 class ReservaAdmin(admin.ModelAdmin):
-    list_display = (
-        "codigo", "comic", "nombre", "rut", "cantidad", "fecha"
-    )
+    list_display = ("codigo", "comic", "usuario", "nombre", "rut", "cantidad", "fecha")
     list_filter = ("comic",)
-    search_fields = ("nombre", "rut")
+    search_fields = ("nombre", "rut", "usuario__username")
     list_select_related = ("comic",)
     readonly_fields = ("codigo", "fecha", "precio_unitario")
     def get_readonly_fields(self, request, obj=None):
         campos = super().get_readonly_fields(request, obj)
         if obj:
-            return campos + ("comic", "cantidad")
+            return campos + ("comic", "cantidad","usuario")
         return campos

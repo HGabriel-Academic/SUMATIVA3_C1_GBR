@@ -6,6 +6,7 @@ from .validators import validar_rut
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.db.models import F
+from django.conf import settings
 
 class Editorial(models.Model):
     nombre = models.CharField("nombre", max_length=100, unique=True)
@@ -57,6 +58,14 @@ class Reserva(models.Model):
     fecha = models.DateTimeField(auto_now_add=True)
     codigo = models.UUIDField(
         default=uuid.uuid4, unique=True, editable=False
+    )
+    usuario = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        related_name="reservas",
+        verbose_name="cuenta",
+        null=True,
+        blank=True,
     )
     precio_unitario = models.PositiveIntegerField(default=0)
     class Meta:

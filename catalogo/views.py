@@ -7,6 +7,8 @@ from django.shortcuts import redirect
 from .models import Reserva
 from django.contrib.auth import login
 from .forms import RegistroForm
+from django.contrib.auth.decorators import login_required
+
 
 def registro(request):
     if request.user.is_authenticated:
@@ -52,15 +54,23 @@ def detalle(request, pk):
     )
     return render(request, "catalogo/detalle.html", {"comic": comic})
 
+@login_required
 def reservar(request, pk):
     comic = get_object_or_404(Comic, pk=pk, disponible=True)
-    form = ReservaForm(request.POST if request.method == "POST" else None)
+    form = ReservaForm(request.POST) if request.method == "POST" else ReservaForm()
     if request.method == "POST":
         if comic.stock == 0:
             form.add_error(None, "Agotado. No se pueden hacer reservas.")
+        elif not request.user.email:
+            form.add_error(None, "Tu cuenta no tiene correo registrado.")
         elif form.is_valid():
             reserva = form.save(commit=False)
             reserva.comic = comic
+            reserva.usuario = request.user
+            reserva.nombre = (
+                request.user.get_full_name() or request.user.username
+            )[:120]
+            reserva.correo = request.user.email
             try:
                 reserva.save()
             except ValidationError as error:
@@ -70,7 +80,9 @@ def reservar(request, pk):
         comic.refresh_from_db()
     return render(request, "catalogo/reservar.html", {
         "comic": comic, "form": form,
-})
+    })
+
+
 
 def comprobante(request, codigo):
     reserva = get_object_or_404(
