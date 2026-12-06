@@ -64,8 +64,6 @@ class Reserva(models.Model):
         on_delete=models.PROTECT,
         related_name="reservas",
         verbose_name="cuenta",
-        null=True,
-        blank=True,
     )
     precio_unitario = models.PositiveIntegerField(default=0)
     class Meta:
