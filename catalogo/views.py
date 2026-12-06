@@ -82,12 +82,19 @@ def reservar(request, pk):
         "comic": comic, "form": form,
     })
 
+@login_required
+def mis_reservas(request):
+    reservas = (
+        Reserva.objects.filter(usuario=request.user)
+        .select_related("comic")
+        .order_by("-fecha")
+    )
+    return render(request, "catalogo/mis_reservas.html", {"reservas": reservas})
 
-
+@login_required
 def comprobante(request, codigo):
     reserva = get_object_or_404(
-        Reserva.objects.select_related("comic"), codigo=codigo
+        Reserva.objects.select_related("comic"),
+        codigo=codigo, usuario=request.user,
     )
-    return render(request, "catalogo/comprobante.html", {
-        "reserva": reserva,
-})
+    return render(request, "catalogo/comprobante.html", {"reserva": reserva})

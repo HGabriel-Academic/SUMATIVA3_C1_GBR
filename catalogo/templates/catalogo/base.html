@@ -18,7 +18,8 @@
 <body> <nav>
   <a href="{% url 'catalogo:inicio' %}">Catálogo</a>
   {% if user.is_authenticated %}
-    <span>Hola, {{ user.first_name|default:user.username }}</span>
+  <a href="{% url 'catalogo:mis_reservas' %}">Mis reservas</a>  
+  <span>Hola, {{ user.first_name|default:user.username }}</span>
     <form method="post" action="{% url 'catalogo:logout' %}"
           style="display:inline">
       {% csrf_token %}
