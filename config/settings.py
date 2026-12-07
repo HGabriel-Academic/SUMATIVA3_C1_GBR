@@ -40,7 +40,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'catalogo.apps.CatalogoConfig'
+    'catalogo.apps.CatalogoConfig',
+    'rest_framework'
 ]
 
 MIDDLEWARE = [
@@ -135,3 +136,8 @@ MEDIA_ROOT = BASE_DIR / "media"
 LOGIN_URL = "catalogo:login"
 LOGIN_REDIRECT_URL = "catalogo:inicio"
 LOGOUT_REDIRECT_URL = "catalogo:inicio"
+REST_FRAMEWORK = {
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.IsAuthenticated",
+    ],
+}
