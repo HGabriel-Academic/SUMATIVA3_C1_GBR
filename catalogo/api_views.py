@@ -1,8 +1,8 @@
-from rest_framework import viewsets
-from rest_framework.permissions import AllowAny
+from rest_framework import mixins, viewsets
+from rest_framework.permissions import AllowAny, IsAuthenticated
 
-from .models import Comic, Editorial
-from .serializers import ComicSerializer, EditorialSerializer
+from .models import Comic, Editorial, Reserva
+from .serializers import ( ComicSerializer, EditorialSerializer, ReservaSerializer)
 
 
 class EditorialViewSet(viewsets.ReadOnlyModelViewSet):
@@ -28,3 +28,20 @@ class ComicViewSet(viewsets.ReadOnlyModelViewSet):
             if buscar:
                 comics = comics.filter(titulo__icontains=buscar)
         return comics
+
+class ReservaViewSet(
+    mixins.ListModelMixin,
+    mixins.RetrieveModelMixin,
+    mixins.CreateModelMixin,
+    viewsets.GenericViewSet,
+):
+    serializer_class = ReservaSerializer
+    permission_classes = [IsAuthenticated]
+    http_method_names = ["get", "post", "head", "options"]
+
+    def get_queryset(self):
+        return (
+            Reserva.objects.filter(usuario=self.request.user)
+            .select_related("comic")
+            .order_by("-fecha")
+        )
