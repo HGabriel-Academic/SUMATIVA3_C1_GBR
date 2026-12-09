@@ -21,6 +21,9 @@ class ComicSerializer(serializers.ModelSerializer):
             "precio", "numero_tomo", "tapa_dura", "stock", "agotado",
             "disponible", "descripcion",
         )
+        read_only_fields = (
+            "titulo", "portada", "numero_tomo", "tapa_dura", "descripcion",
+        )    
 
     def get_agotado(self, obj):
         return obj.stock == 0
